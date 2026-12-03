@@ -1,0 +1,13 @@
+/node_modules/
+/.next/
+/out/
+/output/
+/.vercel/
+/.vscode/
+/main.c
+/main.exe
+/stack.c
+/stack.h
+*.tsbuildinfo
+next-env.d.ts
+.env*
