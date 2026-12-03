@@ -1,35 +1,47 @@
 "use client";
 
-import { BookOpen, Check, ChartNoAxesColumnIncreasing, Lightbulb, Plus } from "lucide-react";
+import { BookOpen, Check, ChartNoAxesColumnIncreasing, Columns2, Lightbulb, Plus } from "lucide-react";
 import { createContext, useContext, useState, type ReactNode } from "react";
+import PlanComparison from "./PlanComparison";
 
-interface CourseCardProps {
+export interface CourseCardProps {
   id: string;
   code: string;
   title: string;
   units: number;
 }
 
-const EnrollmentContext = createContext<(id: string, enrolled: boolean) => void>(() => {});
+type Plan = "A" | "B";
+
+const EnrollmentContext = createContext<{
+  activePlan: Plan;
+  updateEnrollment: (id: string, enrolled: boolean) => void;
+}>({ activePlan: "A", updateEnrollment: () => {} });
 const unitLabel = (units: number) => `${units} ${units === 1 ? "unit" : "units"}`;
 const goalOptions = [3, 6, 9, 12, 15, 18, 21, 24];
+const planOptions: Plan[] = ["A", "B"];
 
 export function LoadPlanner({ courses, children }: { courses: CourseCardProps[]; children: ReactNode }) {
-  const [enrolledIds, setEnrolledIds] = useState<string[]>([]);
+  const [activePlan, setActivePlan] = useState<Plan>("A");
+  const [enrollment, setEnrollment] = useState<Record<Plan, string[]>>({ A: [], B: [] });
   const [unitGoal, setUnitGoal] = useState(9);
 
-  const enrolledCourses = courses.filter((course) => enrolledIds.includes(course.id));
+  const selectedCourses = {
+    A: courses.filter((course) => enrollment.A.includes(course.id)),
+    B: courses.filter((course) => enrollment.B.includes(course.id)),
+  };
+  const enrolledCourses = selectedCourses[activePlan];
   const totalUnits = enrolledCourses.reduce((total, course) => total + course.units, 0);
   const remaining = unitGoal - totalUnits;
-  const available = courses.filter((course) => !enrolledIds.includes(course.id));
+  const available = courses.filter((course) => !enrollment[activePlan].includes(course.id));
   const suggestion = available
     .filter((course) => course.units <= remaining)
     .sort((a, b) => b.units - a.units)[0];
 
   function updateEnrollment(id: string, enrolled: boolean) {
-    setEnrolledIds((current) => {
-      const otherIds = current.filter((courseId) => courseId !== id);
-      return enrolled ? [...otherIds, id] : otherIds;
+    setEnrollment((current) => {
+      const otherIds = current[activePlan].filter((courseId) => courseId !== id);
+      return { ...current, [activePlan]: enrolled ? [...otherIds, id] : otherIds };
     });
   }
 
@@ -49,7 +61,26 @@ export function LoadPlanner({ courses, children }: { courses: CourseCardProps[];
   }
 
   return (
-    <EnrollmentContext.Provider value={updateEnrollment}>
+    <EnrollmentContext.Provider value={{ activePlan, updateEnrollment }}>
+      <div className="plan-toolbar" id="plan-picker" tabIndex={-1}>
+        <div className="plan-picker" role="group" aria-label="Plan to edit">
+          <span>Editing</span>
+          {planOptions.map((plan) => (
+            <button
+              key={plan}
+              className={`plan-button plan-${plan.toLowerCase()}`}
+              type="button"
+              aria-pressed={activePlan === plan}
+              onClick={() => setActivePlan(plan)}
+            >
+              Plan {plan}
+            </button>
+          ))}
+        </div>
+        <a className="compare-link" href="#compare-plans">
+          <Columns2 size={17} aria-hidden="true" /> Compare plans
+        </a>
+      </div>
       <div className="planner-grid">
         <section aria-labelledby="catalog-title" className="catalog">
           <div className="section-heading">
@@ -64,7 +95,10 @@ export function LoadPlanner({ courses, children }: { courses: CourseCardProps[];
 
         <section className="load-panel" id="active-load" aria-labelledby="load-title" tabIndex={-1}>
           <div className="load-overview">
-            <h2 id="load-title"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> Active load</h2>
+            <div className="load-heading">
+              <h2 id="load-title"><ChartNoAxesColumnIncreasing size={20} aria-hidden="true" /> Active load</h2>
+              <span className="active-plan">Plan {activePlan}</span>
+            </div>
             <div className="load-number" aria-live="polite" aria-atomic="true">
               <strong>{totalUnits}</strong> <span>/ {unitGoal} units</span>
             </div>
@@ -103,13 +137,16 @@ export function LoadPlanner({ courses, children }: { courses: CourseCardProps[];
           </div>
         </section>
       </div>
+      <PlanComparison courses={courses} planA={selectedCourses.A} planB={selectedCourses.B} />
     </EnrollmentContext.Provider>
   );
 }
 
 export default function CourseCard({ id, code, title, units }: CourseCardProps) {
-  const [enrolled, setEnrolled] = useState(false);
-  const updateEnrollment = useContext(EnrollmentContext);
+  const planA = useState(false);
+  const planB = useState(false);
+  const { activePlan, updateEnrollment } = useContext(EnrollmentContext);
+  const [enrolled, setEnrolled] = activePlan === "A" ? planA : planB;
 
   function toggleEnrollment() {
     const nextEnrollment = !enrolled;

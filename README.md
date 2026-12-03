@@ -2,6 +2,10 @@
 
 A Next.js course load planner with a Microsoft-inspired interface. It includes four independent enrollment cards and an **Active load** panel with a unit goal, a progress meter, and a suggestion for the largest available course that fits the remaining units.
 
+## Compare two plans
+
+Use **Plan A** and **Plan B** above the catalog to edit two separate sets of courses. **Compare plans** shows each plan’s units and the courses unique to it. Expand **Edit workload estimates** to enter your typical weekly study hours, class days, and extra hours for a peak week. Estimates apply to both plans, and overlapping peaks add together. Selections and estimates last until you reload the page.
+
 ## Run the planner
 
 Requires Node.js 20.9 or later.
@@ -25,7 +29,7 @@ On the public URL, enroll in two cards, drop one, change the goal, and confirm t
 
 | Area | Ideas |
 | --- | --- |
-| Unit planning | Suggest a combination that reaches the goal exactly, compare Plan A and Plan B, show several ranked combinations, add minimum and maximum unit boundaries, or pin a required course while recalculating. |
+| Unit planning | Suggest a combination that reaches the goal exactly, show several ranked combinations, add minimum and maximum unit boundaries, or pin a required course while recalculating. |
 | Catalog | Search by code or title, sort by units, filter by lecture or lab, flag prerequisites, or tag courses as required or elective. |
 | Scheduling | Build a weekly timetable, flag overlapping classes, reserve commute or lunch time, show a finals calendar, or export class times to Outlook with an `.ics` file. These features need schedule data. |
 | Workload | Estimate study hours and let the user edit each estimate, flag busy days, show workload by week, add personal difficulty ratings, or warn when deadlines cluster. |
