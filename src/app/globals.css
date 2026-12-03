@@ -101,54 +101,44 @@ h1, h2, h3, h4, p { margin: 0; }
   font-size: 1.0625rem;
 }
 
-.plan-toolbar {
+.tuition-settings {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: .25rem 1rem;
-  padding: .5rem .875rem;
-  margin-bottom: 1.25rem;
-  border: 1px solid var(--outline);
-  border-radius: .75rem;
+  gap: .5rem .875rem;
+  margin-bottom: 1.5rem;
+  font-size: .9375rem;
+  font-weight: 650;
+}
+
+.price-input { position: relative; width: 10rem; max-width: 100%; }
+.price-input span {
+  position: absolute;
+  inset-inline-start: .75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--secondary);
+  pointer-events: none;
+}
+
+.price-input input {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: .4rem .65rem .4rem 1.75rem;
+  border: 1px solid #aabcce;
+  border-radius: .5rem;
   background: var(--surface);
+  color: var(--ink);
+  font-size: 1rem;
+  font-weight: 550;
+  font-variant-numeric: tabular-nums;
   scroll-margin-block-start: 1rem;
 }
 
-.plan-picker { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
-.plan-picker > span { margin-inline-end: .375rem; color: var(--secondary); font-size: .875rem; }
-.plan-a { --plan-accent: var(--blue); --plan-tint: var(--blue-tint); }
-.plan-b { --plan-accent: #5d398e; --plan-tint: #f1eaff; }
-
-.plan-button {
-  min-height: 2.75rem;
-  padding: .375rem .8rem;
-  border: 1px solid transparent;
-  border-radius: .5rem;
-  background: transparent;
-  color: var(--ink);
-  font-size: .875rem;
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.plan-button:hover { background: #f1f5fa; }
-.plan-button[aria-pressed="true"] { background: var(--plan-tint); color: var(--plan-accent); border-color: currentColor; }
-
-.compare-link {
-  display: inline-flex;
-  align-items: center;
-  gap: .45rem;
-  min-height: 2.75rem;
-  padding: .25rem .3rem;
-  color: var(--blue);
-  font-size: .875rem;
-  font-weight: 650;
-  text-decoration: none;
-  text-underline-offset: .2em;
-}
-
-.compare-link:hover { text-decoration: underline; }
+.price-input input::placeholder { color: var(--secondary); }
+.price-input input:hover { border-color: var(--blue); }
+.price-input input[aria-invalid="true"] { border-color: #a32626; }
+.tuition-settings p { flex-basis: 100%; color: #a32626; font-size: .875rem; font-weight: 400; }
 
 .planner-grid {
   display: grid;
@@ -169,7 +159,7 @@ h1, h2, h3, h4, p { margin: 0; }
 .section-heading h2 { font-size: 1.375rem; font-weight: 650; letter-spacing: -.02em; }
 .catalog-count { color: var(--secondary); font-size: .875rem; }
 .mobile-load-link { display: none; }
-.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; }
+.course-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: 1rem; }
 
 .course-card {
   display: flex;
@@ -219,14 +209,21 @@ h1, h2, h3, h4, p { margin: 0; }
   overflow-wrap: anywhere;
 }
 
-.enrollment-button {
+.course-actions {
+  display: flex;
+  flex-wrap: wrap;
+  width: 100%;
+  gap: .5rem;
+  margin-top: auto;
+}
+
+.enrollment-button, .preview-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: .4rem;
-  width: 100%;
+  flex: 1 0 auto;
   min-height: 2.75rem;
-  margin-top: auto;
   padding: .5rem .625rem;
   border: 1px solid var(--blue);
   border-radius: .5rem;
@@ -238,12 +235,37 @@ h1, h2, h3, h4, p { margin: 0; }
   cursor: pointer;
 }
 
-.enrollment-button svg { flex: none; }
+.enrollment-button svg, .preview-button svg { flex: none; }
 .enrollment-button:hover { background: var(--blue-hover); border-color: var(--blue-hover); }
 .enrollment-button:active { background: #003a73; }
 .is-enrolled .enrollment-button { color: #054685; background: #fff; border-color: #83aedb; }
 .is-enrolled .enrollment-button:hover { background: #dfedff; border-color: #548bc2; }
 .is-enrolled .enrollment-button:active { background: #cfe4ff; }
+
+.preview-button {
+  border-color: #aabcce;
+  background: var(--surface);
+  color: var(--blue);
+}
+
+.preview-button:hover { border-color: var(--blue); background: #f6f9fe; }
+.preview-button:active, .preview-button[aria-expanded="true"] { border-color: var(--blue); background: var(--blue-tint); }
+.course-preview { width: 100%; }
+.preview-details {
+  padding-top: .7rem;
+  margin-top: .8rem;
+  border-top: 1px solid var(--outline);
+  color: var(--secondary);
+  font-size: .875rem;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.preview-heading { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .2rem .65rem; }
+.preview-heading span, .preview-details strong { color: var(--ink); font-weight: 650; }
+.preview-details p + p { margin-top: .15rem; }
+.preview-details a, .tuition-total a { color: var(--blue); text-underline-offset: .2em; }
+.preview-details a:hover, .tuition-total a:hover { color: var(--blue-hover); }
 
 .load-panel {
   scroll-margin-block-start: 1rem;
@@ -262,8 +284,6 @@ h1, h2, h3, h4, p { margin: 0; }
 
 .load-overview h2 { display: flex; align-items: center; gap: .55rem; font-size: 1.0625rem; font-weight: 650; }
 .load-overview h2 svg { color: #aed6ff; }
-.load-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .375rem; }
-.active-plan { padding: .1rem .45rem; border: 1px solid #89a6c8; border-radius: .375rem; color: #e0efff; font-size: .875rem; }
 .load-number { display: flex; align-items: baseline; gap: .45rem; margin-top: .35rem; font-variant-numeric: tabular-nums; }
 .load-number strong { font-size: 2.875rem; font-weight: 680; line-height: 1.2; letter-spacing: -.035em; }
 .load-number span { color: #e0efff; font-size: 1rem; font-weight: 550; }
@@ -305,6 +325,19 @@ h1, h2, h3, h4, p { margin: 0; }
 }
 
 .goal-row select:hover { border-color: var(--blue); }
+.tuition-total {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem .75rem;
+  margin-top: .8rem;
+  font-size: .9375rem;
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.tuition-total strong { color: var(--blue); font-variant-numeric: tabular-nums; }
+.tuition-total a { font-size: .875rem; font-weight: 550; }
 .selection-summary { padding-top: .85rem; margin-top: .925rem; border-top: 1px solid var(--outline); }
 .selection-summary h3 { display: flex; align-items: center; justify-content: space-between; gap: .5rem; font-size: .9375rem; font-weight: 650; }
 .selection-summary h3 span { color: var(--blue); font-variant-numeric: tabular-nums; }
@@ -328,88 +361,6 @@ h1, h2, h3, h4, p { margin: 0; }
 .suggestion svg { flex: none; color: var(--blue); margin-top: .075rem; }
 .suggestion h3 { font-size: inherit; font-weight: 650; line-height: 1.35; }
 .suggestion p { margin-top: .2rem; line-height: 1.4; }
-
-.comparison {
-  margin-top: 1.5rem;
-  padding: 1.25rem;
-  border: 1px solid var(--outline);
-  border-radius: .875rem;
-  background: var(--surface);
-  box-shadow: 0 2px 5px #1638590a;
-  scroll-margin-block-start: 1rem;
-}
-
-.comparison-heading { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .55rem; margin-bottom: .75rem; }
-.comparison-heading > svg { flex: none; color: var(--blue); }
-.comparison-heading h2 { font-size: 1.375rem; font-weight: 650; letter-spacing: -.02em; }
-.comparison-heading .compare-link { margin-inline-start: auto; }
-.comparison-table { width: 100%; table-layout: fixed; border-spacing: 0; text-align: start; font-variant-numeric: tabular-nums; }
-.metric-col { width: 34%; }
-.comparison-table :is(th, td) { padding: .6rem .75rem; text-align: start; vertical-align: top; overflow-wrap: anywhere; }
-.comparison-table th { font-weight: 650; }
-.comparison-table thead th { background: #eff4f9; }
-.comparison-table thead .plan-a, .comparison-table thead .plan-b { background: var(--plan-tint); color: var(--plan-accent); }
-.comparison-table thead th:first-child { border-start-start-radius: .5rem; }
-.comparison-table thead th:last-child { border-start-end-radius: .5rem; }
-.comparison-table tbody :is(th, td) { border-bottom: 1px solid var(--outline); font-size: .9375rem; }
-.comparison-table td { color: var(--secondary); }
-.comparison-table tbody tr:first-child td { color: var(--ink); font-weight: 650; }
-
-.course-differences { margin-top: 1.125rem; }
-.course-differences h3 { font-size: 1rem; font-weight: 650; }
-.course-differences p { color: var(--secondary); margin-top: .25rem; font-size: .875rem; }
-.difference-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin-top: .6rem; }
-.difference-plan { padding: .65rem .75rem; border-radius: .5rem; background: var(--plan-tint); font-size: .875rem; overflow-wrap: anywhere; }
-.difference-plan h4 { color: var(--plan-accent); font-size: .875rem; font-weight: 650; }
-.difference-plan ul { margin: .25rem 0 0; padding-inline-start: 1.1rem; }
-
-.estimate-editor { margin-top: 1.125rem; border-top: 1px solid var(--outline); }
-.estimate-editor summary {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: .75rem;
-  min-height: 2.75rem;
-  padding-block: .5rem;
-  color: var(--blue);
-  cursor: pointer;
-  font-weight: 650;
-  list-style: none;
-}
-
-.estimate-editor summary::-webkit-details-marker { display: none; }
-.estimate-editor summary:hover { text-decoration: underline; }
-.estimate-editor[open] summary svg { rotate: 180deg; }
-.estimate-editor > p { margin-bottom: 1.25rem; color: var(--secondary); font-size: .875rem; }
-.estimate-fields { min-inline-size: 0; margin: 0; padding: .65rem .875rem .875rem; border: 1px solid var(--outline); border-radius: .5rem; }
-.estimate-fields + .estimate-fields { margin-top: .875rem; }
-.estimate-fields legend { padding-inline: .3rem; color: var(--ink); font-size: .9375rem; font-weight: 650; }
-.estimate-fields legend span { color: var(--secondary); font-size: .875rem; font-weight: 400; }
-.estimate-numbers { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .625rem; }
-.estimate-numbers label { display: grid; align-content: space-between; gap: .3rem; font-size: .875rem; font-weight: 600; }
-.estimate-numbers input {
-  width: 100%;
-  min-width: 0;
-  min-height: 2.75rem;
-  padding: .4rem .55rem;
-  border: 1px solid #aabcce;
-  border-radius: .5rem;
-  color: var(--ink);
-  background: var(--surface);
-  font-weight: 400;
-  font-variant-numeric: tabular-nums;
-}
-
-.estimate-numbers input:invalid { border-color: #a32626; }
-.estimate-hint { margin-top: .5rem; color: var(--secondary); font-size: .875rem; }
-.estimate-days { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .7rem; margin-top: .75rem; font-size: .875rem; }
-.estimate-days > span { font-weight: 600; }
-.weekday-options { display: flex; flex-wrap: wrap; gap: .35rem; }
-.weekday-option, .no-class-days { display: inline-flex; align-items: center; gap: .35rem; min-height: 2.75rem; cursor: pointer; }
-.weekday-option { padding-inline: .45rem; border: 1px solid var(--outline); border-radius: .4rem; }
-.weekday-option:has(input:checked) { border-color: var(--blue); color: var(--blue); background: var(--blue-tint); }
-.weekday-option:has(input:disabled) { color: var(--secondary); background: #f3f6fa; cursor: default; }
-.estimate-days input { accent-color: var(--blue); margin: 0; }
 
 .planner-footer {
   border-top: 1px solid var(--outline);
@@ -438,7 +389,7 @@ h1, h2, h3, h4, p { margin: 0; }
   .intro h1 { font-size: 2.125rem; }
   .intro p { font-size: 1rem; }
   .intro { margin-bottom: 1.25rem; }
-  .plan-toolbar { padding-inline: .65rem; }
+  .tuition-settings { margin-bottom: 1rem; }
   .section-heading {
     position: sticky;
     z-index: 1;
@@ -464,13 +415,6 @@ h1, h2, h3, h4, p { margin: 0; }
     text-decoration: none;
   }
   .mobile-load-link:hover { text-decoration: underline; }
-  .comparison { padding: .875rem; }
-  .comparison-table :is(th, td) { padding: .55rem .4rem; }
-  .comparison-table tbody :is(th, td) { font-size: .875rem; }
-  .estimate-fields { padding-inline: .6rem; }
-  .estimate-numbers { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .estimate-numbers label:first-child { grid-column: 1 / -1; }
-  .estimate-days { align-items: flex-start; flex-direction: column; }
 }
 
 @media (prefers-reduced-motion: reduce) {

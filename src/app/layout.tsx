@@ -4,7 +4,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Course Load Planner | CourseTracker",
-  description: "Try out courses and see how they fit your unit goal.",
+  description: "Preview how courses fit your unit goal and estimate tuition in pesos.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {

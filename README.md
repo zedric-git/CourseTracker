@@ -2,9 +2,9 @@
 
 A Next.js course load planner with a Microsoft-inspired interface. It includes four independent enrollment cards and an **Active load** panel with a unit goal, a progress meter, and a suggestion for the largest available course that fits the remaining units.
 
-## Compare two plans
+## Cost Preview
 
-Use **Plan A** and **Plan B** above the catalog to edit two separate sets of courses. **Compare plans** shows each plan’s units and the courses unique to it. Expand **Edit workload estimates** to enter your typical weekly study hours, class days, and extra hours for a peak week. Estimates apply to both plans, and overlapping peaks add together. Selections and estimates last until you reload the page.
+Enter an estimated price per unit in Philippine pesos. Select **Preview** on any course to see how adding or dropping it would change your units and estimated tuition. Use **Enroll Now** or **Drop course** to update your course load. **Active load** shows your current units and estimated tuition. You can preview units before entering a price. Selections and the price last until you reload the page.
 
 ## Run the planner
 

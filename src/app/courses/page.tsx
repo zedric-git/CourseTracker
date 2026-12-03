@@ -26,7 +26,7 @@ export default function CoursesPage() {
       <main className="page-width planner-page">
         <div className="intro">
           <h1>Plan your course load</h1>
-          <p>Build two course plans and compare their units, study time, and class days.</p>
+          <p>See how each course affects your units and estimated tuition.</p>
         </div>
 
         <LoadPlanner courses={courses}>
